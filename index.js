@@ -1,11 +1,13 @@
 const express = require('express')
 const jwt = require('jsonwebtoken')
+const cors = require('cors')
 const app = express()
 
 const SECRET_KEY = 'supersecretadmin'
 const JWT_SECRET = 'your_jwt_secret'
 
 app.use(express.json())
+app.use(cors())
 
 const verifyJWT = (req, res, next) => {
     const token = req.headers['authorization']
